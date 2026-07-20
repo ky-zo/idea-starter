@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: idea-worker
+    runtime: docker
+    rootDir: apps/worker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: WORKER_SECRET
+        generateValue: true
+

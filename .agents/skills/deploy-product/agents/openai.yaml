@@ -1,0 +1,5 @@
+interface:
+  display_name: "Deploy a Product"
+  short_description: "Deploy web, worker, mobile, data, and payments safely"
+  default_prompt: "Use $deploy-product to prepare and deploy this product safely."
+

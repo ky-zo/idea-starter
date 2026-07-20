@@ -1,0 +1,49 @@
+{
+  "name": "idea-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An agent-guided product starter for non-technical builders",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0",
+    "pnpm": ">=10.0.0"
+  },
+  "packageManager": "pnpm@10.33.4",
+  "scripts": {
+    "dev": "turbo run dev --filter=@idea/web",
+    "dev:web": "turbo run dev --filter=@idea/web",
+    "dev:mobile": "turbo run dev --filter=@idea/mobile",
+    "dev:worker": "turbo run dev --filter=@idea/worker",
+    "mobile:android": "pnpm --filter @idea/mobile android",
+    "mobile:ios": "pnpm --filter @idea/mobile ios",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "lint": "biome lint .",
+    "lint:fix": "biome check --write .",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "doctor": "node scripts/doctor.mjs",
+    "db:push": "pnpm --filter @idea/db push",
+    "db:studio": "pnpm --filter @idea/db studio",
+    "ui:add": "pnpm dlx shadcn@latest add --cwd apps/web",
+    "security:quick": "pnpm audit --prod && pnpm dlx impeccable@latest detect apps/web",
+    "security:deep:setup": "pnpm dlx deepsec@latest init"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.4",
+    "dotenv-cli": "11.0.0",
+    "turbo": "2.10.5",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "typescript-7": "npm:typescript@7.0.2",
+    "vitest": "4.1.10"
+  },
+  "pnpm": {
+    "overrides": {
+      "@esbuild-kit/core-utils>esbuild": "0.25.12",
+      "next>postcss": "8.5.20",
+      "xcode>uuid": "11.1.1"
+    }
+  }
+}
