@@ -1,5 +1,7 @@
 # Idea Starter
 
+[![CI](https://github.com/ky-zo/idea-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/ky-zo/idea-starter/actions/workflows/ci.yml)
+
 Turn an idea into a real product with an AI coding agent, without having to choose a
 technology stack first.
 
