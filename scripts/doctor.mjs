@@ -9,6 +9,7 @@ const requiredFiles = [
   "apps/worker/package.json",
   ".agents/skills/start-product/SKILL.md",
   "packages/api/package.json",
+  "packages/ai/package.json",
   "packages/auth/package.json",
   "packages/db/package.json",
   "packages/ui/package.json",
@@ -64,9 +65,13 @@ for (const file of requiredFiles) {
 
 if (existsSync(".env")) {
   const env = readFileSync(".env", "utf8");
-  const configured = ["DATABASE_URL", "BETTER_AUTH_SECRET", "WORKER_SECRET"].filter((key) =>
-    new RegExp(`^${key}=(?!["']?["']?$).+`, "m").test(env),
-  );
+  const configured = [
+    "DATABASE_URL",
+    "BETTER_AUTH_SECRET",
+    "AI_MODEL",
+    "AI_GATEWAY_API_KEY",
+    "WORKER_SECRET",
+  ].filter((key) => new RegExp(`^${key}=(?!["']?["']?$).+`, "m").test(env));
   report(
     true,
     "Configured provider values",

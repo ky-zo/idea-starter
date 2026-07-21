@@ -21,6 +21,7 @@ const paths = [
   { label: "Web", detail: "Next.js · Vercel", active: true },
   { label: "Long work", detail: "Hono + Bun · Fly", active: true },
   { label: "Mobile", detail: "Expo · EAS", active: true },
+  { label: "AI", detail: "AI SDK · Gateway", active: true },
 ] as const;
 
 export default function HomePage() {
@@ -48,7 +49,7 @@ export default function HomePage() {
 
           <div className="mt-16 grid items-end gap-8 sm:grid-cols-[minmax(0,30rem)_auto]">
             <p className="max-w-xl text-base font-medium leading-7 text-foreground/76 sm:text-lg">
-              One strong default stack. One question at a time. Batteries ready, configured only
+              One strong default stack. Compact question rounds. Batteries ready, configured only
               when the product earns them.
             </p>
             <a
@@ -133,7 +134,7 @@ export default function HomePage() {
       </section>
 
       <footer className="flex flex-col gap-3 border-t border-foreground/70 py-5 text-xs font-medium tracking-[0.04em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <span>Next.js · tRPC · Better Auth · Drizzle · shadcn/ui</span>
+        <span>Next.js · tRPC · Better Auth · Drizzle · AI SDK · shadcn/ui</span>
         <span>Small first. Real all the way through.</span>
       </footer>
     </main>

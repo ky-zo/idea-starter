@@ -11,6 +11,8 @@
     "with-env": "dotenv -e ../../.env --"
   },
   "dependencies": {
+    "@ai-sdk/react": "catalog:",
+    "@idea/ai": "workspace:*",
     "@idea/api": "workspace:*",
     "@idea/auth": "workspace:*",
     "@idea/ui": "workspace:*",
@@ -19,6 +21,7 @@
     "@trpc/server": "catalog:",
     "@trpc/tanstack-react-query": "catalog:",
     "better-auth": "catalog:",
+    "ai": "catalog:",
     "lucide-react": "catalog:",
     "next": "catalog:",
     "react": "catalog:",
