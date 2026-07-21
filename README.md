@@ -68,6 +68,7 @@ apps/
   mobile/    Expo app sharing tRPC and Better Auth with the web app
   worker/    Hono + Bun service for long-running work
 packages/
+  ai/        AI SDK configuration, validated messages, and Gateway streaming
   api/       shared tRPC router
   auth/      Better Auth setup
   db/        Drizzle schema and Postgres client
@@ -80,6 +81,8 @@ packages/
 - **Data:** Drizzle with Postgres. Supabase is the default recommendation; PlanetScale
   Postgres also works with the same driver.
 - **Auth:** Better Auth for web and Expo, ready for email/password and social sign-in
+- **AI:** Vercel AI SDK with provider-neutral AI Gateway streaming, installed but dormant
+  until an approved product sets `AI_MODEL`; the example endpoint requires Better Auth
 - **Mobile:** Expo Router with shared typed API calls, auth cookie storage, and EAS config
 - **Worker:** Hono on Bun, with Docker, Fly.io, and Render configuration
 - **Tooling:** pnpm, Turborepo, Biome, and native TypeScript 7 (the stable successor to

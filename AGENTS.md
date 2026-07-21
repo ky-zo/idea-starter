@@ -9,10 +9,10 @@ Make the product decision first, then choose technology. The included stack is a
 default, not a constraint.
 
 This is a batteries-included starter. Web, Expo, tRPC, Better Auth, Drizzle/Postgres,
-shadcn/ui, and the Hono/Bun worker ship in the repository from the beginning. Do not remove
-a battery merely because the starter screen does not exercise it. After `PRODUCT.md` is
-approved, deliberately configure the batteries the product needs and remove only those the
-approved scope makes unnecessary.
+shadcn/ui, Vercel AI SDK, and the Hono/Bun worker ship in the repository from the beginning.
+Do not remove a battery merely because the starter screen does not exercise it. After
+`PRODUCT.md` is approved, deliberately configure the batteries the product needs and remove
+only those the approved scope makes unnecessary.
 
 When the user asks to start, shape, build, or **set up** this project, repository, template,
 or their product, read `.agents/skills/start-product/SKILL.md` and follow it. When they ask
@@ -55,8 +55,9 @@ For every product-setup request:
 2. What do they do today?
 3. What is the smallest outcome worth testing?
 4. Does it need web, mobile, desktop, or another surface?
-5. Does it need accounts, stored data, payments, integrations, or long-running work now?
-6. What evidence will tell us the first version is useful?
+5. Does it need accounts, stored data, payments, integrations, AI, or long-running work now?
+6. If it needs AI, what narrow user outcome requires model judgment rather than normal code?
+7. What evidence will tell us the first version is useful?
 
 Default to a responsive web product. Keep and configure the included Expo app only for
 genuinely mobile behavior such as push notifications, camera, location, offline use, or
@@ -75,6 +76,8 @@ a web interface with a desktop shell. Record any stack departure as an ADR.
 - `packages/api`: shared tRPC router and request context.
 - `packages/auth`: Better Auth for web and Expo, enabled when its environment variables
   are configured.
+- `packages/ai`: provider-neutral Vercel AI SDK configuration, validated UI messages, and
+  streaming through AI Gateway. The included web route requires Better Auth by default.
 - `packages/db`: the single Drizzle schema and a lazy Postgres client compatible with
   Supabase and PlanetScale Postgres.
 - `packages/ui`: installed shadcn/ui components and shared Tailwind design tokens.
@@ -92,15 +95,17 @@ tRPC procedure bodies, or database helpers.
 | Database | Postgres + Drizzle | Data must survive a refresh |
 | Database host | Supabase | Persistent data is needed |
 | Authentication | Better Auth for web and Expo | Users need private or personal data |
+| AI generation | Vercel AI SDK + AI Gateway | A narrow product outcome requires model judgment |
 | UI system | shadcn/ui in `packages/ui` | Always reuse it for product UI |
 | Payments | Stripe Checkout | The first version charges money |
 | Long tasks/webhooks | Hono + Bun worker | Work can exceed a web request or needs a live process |
 | Mobile | Expo | Native behavior or stores are part of the test |
 
-The worker, auth, database, and mobile code being present does not mean they must be
+The worker, auth, database, AI, and mobile code being present does not mean they must be
 configured or deployed. Do not deploy a separate worker for a job that comfortably
 completes inside Next.js. Do not force sign-in on a public single-player tool. Do not add
-Stripe before the value exchange is understood. Once the first-version contract is
+Stripe before the value exchange is understood. Do not use AI for deterministic behavior
+that normal code can provide more cheaply and reliably. Once the first-version contract is
 approved, removing an unnecessary included battery is allowed when it clearly reduces
 product complexity.
 
@@ -134,6 +139,11 @@ the full gate before handoff or deployment.
   frontend design, critique, or polish.
 - Keep secrets in environment variables. Never expose server secrets through
   `NEXT_PUBLIC_*`, commit `.env`, or print secret values.
+- Keep model calls on the server. Validate AI SDK UI messages before conversion, treat model
+  output as untrusted external input, and validate it again before persistence or side effects.
+- The included `/api/ai/chat` route requires Better Auth. Before relaxing that guard or enabling
+  AI in production, add product-appropriate authorization, per-user usage limits, a spend budget,
+  and a clear policy for private data. Never expose an unmetered public generation endpoint.
 - Verify webhook signatures before processing. Make externally retried operations
   idempotent.
 - `packages/db/src/schema.ts` is the sole source of truth for every product and Better Auth
@@ -152,7 +162,9 @@ scans can incur meaningful model cost and receiving explicit approval. Follow
 
 Use Vercel for `apps/web`, Fly.io for `apps/worker`, and EAS for Expo store builds unless
 the product constraints favor another provider. Environment variables must be configured
-separately for each deployed app that consumes them.
+separately for each deployed app that consumes them. AI SDK uses Vercel AI Gateway by
+default: set `AI_MODEL` only after AI is approved for the product, then use Vercel OIDC or
+`AI_GATEWAY_API_KEY` for authentication.
 
 ## Key files
 
@@ -170,6 +182,7 @@ separately for each deployed app that consumes them.
 | `apps/worker/src/index.ts` | Long-running Hono/Bun example |
 | `packages/api/src/index.ts` | Shared tRPC router |
 | `packages/auth/src/index.ts` | Better Auth factory |
+| `packages/ai/src/index.ts` | AI SDK configuration, request validation, and streaming boundary |
 | `packages/db/src/schema.ts` | Sole database truth: product and Better Auth tables |
 | `packages/ui/src/components/` | Installed shared shadcn/ui components |
 | `packages/ui/src/styles/globals.css` | Shared design tokens |

@@ -27,6 +27,8 @@
     }
   },
   "globalEnv": [
+    "AI_GATEWAY_API_KEY",
+    "AI_MODEL",
     "DATABASE_URL",
     "BETTER_AUTH_SECRET",
     "BETTER_AUTH_URL",
@@ -35,5 +37,13 @@
     "EXPO_PUBLIC_API_URL",
     "WORKER_SECRET"
   ],
-  "globalPassThroughEnv": ["CI", "NODE_ENV", "PORT", "VERCEL", "VERCEL_ENV", "VERCEL_URL"]
+  "globalPassThroughEnv": [
+    "CI",
+    "NODE_ENV",
+    "PORT",
+    "VERCEL",
+    "VERCEL_ENV",
+    "VERCEL_OIDC_TOKEN",
+    "VERCEL_URL"
+  ]
 }

@@ -17,6 +17,7 @@ Identify:
 
 - deployable apps in scope
 - database and pending schema changes
+- AI model, access policy, usage limits, and Gateway authentication when AI is enabled
 - external integrations and webhooks
 - required environment variables by app
 - whether this is preview, staging, or production
@@ -51,6 +52,7 @@ Also verify:
 
 - no secrets or `.env` files are tracked
 - production environment-variable names are complete
+- AI endpoints require authorization and usage limits; model output is validated before storage
 - `packages/db/src/schema.ts` is reviewed as the sole database source
 - webhook handlers verify signatures and are idempotent
 - health endpoints do not depend on optional providers
@@ -67,9 +69,10 @@ Use this order so each downstream app receives real upstream URLs:
 2. Worker or other backend service
 3. Web app
 4. Auth redirect URLs and webhook endpoints
-5. Payments
-6. Mobile builds
-7. Custom domain
+5. AI Gateway model access and spend controls
+6. Payments
+7. Mobile builds
+8. Custom domain
 
 Generate secrets with a cryptographically secure tool. Store them directly in provider
 secret stores. Do not paste secret values into chat, logs, source, or documentation.
@@ -94,8 +97,9 @@ Check:
 5. one safe database write/read when enabled
 6. worker call or webhook when enabled
 7. payment test mode when enabled
-8. mobile install/build when enabled
-9. provider logs for unexpected errors
+8. one authorized AI request, streaming behavior, and usage attribution when enabled
+9. mobile install/build when enabled
+10. provider logs for unexpected errors
 
 Record:
 

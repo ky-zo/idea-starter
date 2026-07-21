@@ -15,6 +15,7 @@ scope approval, the agent may remove batteries that are genuinely unnecessary.
 | Drizzle | Describes and queries the database | SQL-shaped, typed, and portable |
 | Postgres | Stores durable product data | Mature and available from several providers |
 | Supabase | Hosts Postgres by default | Friendly dashboard and a direct connection string |
+| Vercel AI SDK | Streams model output through AI Gateway | One provider-neutral API with Vercel-native authentication |
 | shadcn/ui | Supplies editable UI building blocks | The product owns the component code |
 | Tailwind CSS | Styles the interface | Fast iteration with explicit design tokens |
 | Biome | Formats and lints code | One fast tool instead of ESLint plus Prettier |
@@ -64,6 +65,22 @@ not need sign-in in its first version.
 Prefer Stripe-hosted Checkout for the first paid version. It minimizes sensitive UI and
 compliance surface. Define the product and price before creating Stripe products or
 webhooks.
+
+### AI
+
+Use AI only when the approved user outcome requires model judgment, generation, extraction,
+or tool use. Deterministic rules should remain normal product code.
+
+`packages/ai` wraps AI SDK Core and AI Gateway. `apps/web/src/app/api/ai/chat/route.ts`
+provides a validated streaming boundary, while `apps/web/src/ai/client.ts` provides the
+React `useAIChat` hook. The route remains inactive until `AI_MODEL` and Gateway
+authentication exist, and it requires a Better Auth session by default.
+
+AI Gateway accepts model IDs such as `openai/gpt-5` and can switch providers without code
+changes. Vercel deployments can authenticate with OIDC; local development can use
+`AI_GATEWAY_API_KEY`. Before production, define authorization, per-user usage limits, a spend
+budget, private-data rules, and validation for any model output that reaches storage or a
+side effect.
 
 ### Long-running work
 

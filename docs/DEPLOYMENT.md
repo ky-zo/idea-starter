@@ -11,6 +11,7 @@ is the human-readable map.
 | `apps/worker` alternative | Render | A dashboard and Git-connected deploy are preferable |
 | Expo app | EAS Build + app stores | Mobile-native behavior is in scope |
 | Payments | Stripe | The first version charges money |
+| AI Gateway | Vercel AI Gateway | The approved journey requires model generation or judgment |
 
 ## Web on Vercel
 
@@ -22,6 +23,17 @@ is the human-readable map.
 
 Vercel recognizes Turborepo and configures the monorepo build. Preview deployments should
 be tested before promoting production.
+
+## AI on Vercel
+
+Set `AI_MODEL` only when AI is part of the approved first-version contract. Vercel AI
+Gateway can authenticate production and preview deployments with OIDC, so a stored API key
+is optional there. For local development, use `AI_GATEWAY_API_KEY` or pull the Vercel OIDC
+environment and run with `vercel dev`.
+
+The included chat route requires a Better Auth session. Before enabling a different access
+policy, add a real rate limiter or quota, set a spend budget, and verify that private user
+data is not sent to a model without an explicit product reason.
 
 ## Worker on Fly.io
 
