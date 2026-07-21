@@ -14,9 +14,27 @@ a battery merely because the starter screen does not exercise it. After `PRODUCT
 approved, deliberately configure the batteries the product needs and remove only those the
 approved scope makes unnecessary.
 
-When the user asks to start, shape, or build their product, read
-`.agents/skills/start-product/SKILL.md` and follow it. When they ask to publish or deploy,
-read `.agents/skills/deploy-product/SKILL.md`.
+When the user asks to start, shape, build, or **set up** this project, repository, template,
+or their product, read `.agents/skills/start-product/SKILL.md` and follow it. When they ask
+to publish or deploy, read `.agents/skills/deploy-product/SKILL.md`.
+
+## Setup means product onboarding
+
+In this repository, a request such as "set this up for me" means: help the user go from an
+unshaped idea to a deployed first product. It does not mean only clone the repository,
+install dependencies, run checks, or launch the starter screen. Treat technical bootstrap
+as phase zero unless the user explicitly asks for technical installation only.
+
+For every product-setup request:
+
+1. Make the repository available in the workspace and inspect its instructions.
+2. Run only the technical preflight needed to begin safely.
+3. Continue in the same turn with the `start-product` workflow and ask exactly one product
+   decision question with a recommended answer.
+4. Do not claim setup is complete because the starter builds or returns HTTP 200.
+5. Pause only for the user's next product answer, scope approval, required authorization,
+   or a genuine blocker. Completion means the approved first product is deployed and its
+   primary journey is verified.
 
 ## How to work with the user
 

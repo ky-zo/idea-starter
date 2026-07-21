@@ -69,11 +69,11 @@ export default function HomePage() {
               Your first move
             </p>
             <p className="font-serif text-3xl leading-tight tracking-[-0.02em] sm:text-4xl">
-              Give this repository to your coding agent.
+              Paste one prompt into your coding agent.
             </p>
             <p className="mt-4 text-sm leading-6 text-muted-foreground">
-              It will interview you, write the product brief, recommend the surface, and build only
-              after you approve the scope.
+              It brings in the repository, starts the interview, writes the product brief, and keeps
+              going through build and deployment.
             </p>
             <CopyPrompt />
           </div>
