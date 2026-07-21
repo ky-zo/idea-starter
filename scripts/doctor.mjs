@@ -7,6 +7,7 @@ const requiredFiles = [
   "apps/web/package.json",
   "apps/mobile/package.json",
   "apps/worker/package.json",
+  ".agents/skills/start-product/SKILL.md",
   "packages/api/package.json",
   "packages/auth/package.json",
   "packages/db/package.json",
@@ -82,7 +83,11 @@ if (existsSync(".env")) {
 console.log(
   failed
     ? "\nFix the failed checks, then run `pnpm run doctor` again."
-    : "\nReady. Run `pnpm dev` for web, `pnpm dev:mobile` for Expo, or `pnpm dev:worker` for long work.",
+    : [
+        "\nTechnical preflight passed; product setup is not complete yet.",
+        "Agent next action: read `.agents/skills/start-product/SKILL.md` and ask the first product decision question.",
+        "Run `pnpm dev` for web, `pnpm dev:mobile` for Expo, or `pnpm dev:worker` for long work after scope approval.",
+      ].join("\n"),
 );
 
 process.exitCode = failed ? 1 : 0;

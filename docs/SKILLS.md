@@ -4,7 +4,7 @@ The one-prompt workflow works because operational knowledge travels with the cod
 
 | Skill | Use |
 | --- | --- |
-| `start-product` | Shape an idea, choose capabilities, build the first journey |
+| `start-product` | Turn "set this up" into idea discovery, an approved scope, build, and deployment |
 | `deploy-product` | Configure and verify Vercel, Fly/Render, EAS, data, and payments |
 | `grill-with-docs` | Stress-test a plan while maintaining glossary and ADRs |
 | `improve-codebase-architecture` | Find and explain deepening opportunities |
@@ -23,4 +23,3 @@ pnpm dlx impeccable@latest update
 
 Third-party sources and licenses are recorded in
 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
-

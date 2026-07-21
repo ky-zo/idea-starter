@@ -1,5 +1,4 @@
 interface:
   display_name: "Start a Product"
   short_description: "Turn an idea into a focused, deployable first product"
-  default_prompt: "Use $start-product to guide me from an idea to a deployed first version."
-
+  default_prompt: "Use $start-product to set up my product from https://github.com/ky-zo/idea-starter, and begin with the first product question."

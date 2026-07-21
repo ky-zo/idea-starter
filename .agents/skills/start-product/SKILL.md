@@ -1,6 +1,6 @@
 ---
 name: start-product
-description: Guide a non-technical builder from a rough idea to a focused, implemented, and deployed first product. Use when the user wants to start an app, shape an idea, choose a platform or stack, set up this starter, or asks what to build first.
+description: Guide a non-technical builder from a rough idea to a focused, implemented, and deployed first product. Use when the user says "set this up," asks to set up this project, repository, or template, provides the Idea Starter GitHub URL, wants to start an app, shape an idea, choose a platform or stack, or asks what to build first.
 ---
 
 # Start a Product
@@ -8,6 +8,22 @@ description: Guide a non-technical builder from a rough idea to a focused, imple
 Turn uncertainty into one useful, testable user journey. Treat the included stack as the
 default path, not the goal. The repository is batteries included: do not strip database,
 auth, shadcn/ui, worker, or Expo before the first-version contract is approved.
+
+## Interpret setup correctly
+
+Treat a product-setup request as the complete idea-to-deployment workflow. Unless the user
+explicitly requests technical installation only:
+
+- Bring a fresh copy of the starter into the workspace when it is not present. Treat the
+  copy as the user's new project, never push product changes to the upstream starter, and
+  use available tools instead of asking a non-technical user to clone or install it.
+- Treat cloning, dependency installation, `pnpm run doctor`, green checks, and the starter
+  screen as technical preflight, not completion.
+- Continue from technical preflight into product discovery in the same turn. Ask the first
+  product decision question instead of reporting that setup succeeded.
+- Stop only while waiting for one product answer, approval, required authorization, or a
+  genuine blocker. Finish only after the approved first product is deployed and its primary
+  journey is verified.
 
 ## Operating rules
 
