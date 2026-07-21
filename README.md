@@ -24,14 +24,16 @@ Open a new task in your coding agent—even in an empty workspace—and paste th
 > Important: "set up" means guide me from an idea to a deployed first version, not merely
 > clone the repository, install dependencies, run checks, or launch the starter screen.
 > Assume I am non-technical. After the repository is available, immediately begin product
-> discovery. Ask exactly one decision question at a time, recommend an answer, and explain
-> tradeoffs in plain language. Discover technical facts yourself. Write `PRODUCT.md` and
-> wait for my approval of the first-version contract before implementing product features.
+> discovery. Ask compact rounds of three independent decision questions, recommend an answer
+> for each, and explain tradeoffs in plain language. Ask one at a time when one answer changes
+> the next decision. Discover technical facts yourself. Keep `PRODUCT.md`, the domain glossary,
+> and only genuinely important ADRs current. Wait for my approval of the first-version contract
+> before implementing product features.
 > Then build the approved journey, configure only the included batteries it needs,
 > deliberately remove what it does not need, run the release checks, and guide me through
 > provider setup and deployment. Do not declare setup complete until the approved product
 > is live, unless you are waiting for my answer or approval, or blocked by an action only I
-> can take. Start now with the first product question.
+> can take. Start now with the first product question round.
 
 The URL makes the same prompt work before or after the repository is in the workspace. It
 also defines the stopping condition, so a successful install is not mistaken for a

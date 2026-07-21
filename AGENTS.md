@@ -29,17 +29,19 @@ For every product-setup request:
 
 1. Make the repository available in the workspace and inspect its instructions.
 2. Run only the technical preflight needed to begin safely.
-3. Continue in the same turn with the `start-product` workflow and ask exactly one product
-   decision question with a recommended answer.
+3. Continue in the same turn with the `start-product` workflow and ask the first compact
+   product-decision round, normally three independent questions with recommended answers.
 4. Do not claim setup is complete because the starter builds or returns HTTP 200.
-5. Pause only for the user's next product answer, scope approval, required authorization,
+5. Pause only for the user's next product-answer round, scope approval, required authorization,
    or a genuine blocker. Completion means the approved first product is deployed and its
    primary journey is verified.
 
 ## How to work with the user
 
 - Use plain language. Introduce a technical term only when it helps a decision.
-- Ask one decision question at a time and include a recommended answer.
+- Ask three independent decision questions per round by default and include a recommended
+  answer for each. Ask one at a time when an answer changes the next question, resolves a
+  contradiction, or carries a difficult-to-reverse consequence.
 - Discover facts from the repository, tools, and provider docs instead of asking the user.
 - Record product decisions in `PRODUCT.md` before implementation.
 - Do not start implementation until the user approves the first-version scope.
@@ -161,6 +163,7 @@ separately for each deployed app that consumes them.
 | `docs/STACK.md` | Technology choices and capability decision rules |
 | `docs/DEPLOYMENT.md` | Human-readable deployment map |
 | `.agents/skills/start-product/SKILL.md` | Idea-to-first-version workflow |
+| `.agents/skills/interview/SKILL.md` | Batched, dependency-aware discovery with decision docs |
 | `.agents/skills/deploy-product/SKILL.md` | Provider-aware deployment workflow |
 | `apps/web/src/app/page.tsx` | Replaceable starter screen |
 | `apps/mobile/src/app/index.tsx` | Included Expo starter connected to the shared API |

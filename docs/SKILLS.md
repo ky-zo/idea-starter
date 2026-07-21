@@ -6,7 +6,7 @@ The one-prompt workflow works because operational knowledge travels with the cod
 | --- | --- |
 | `start-product` | Turn "set this up" into idea discovery, an approved scope, build, and deployment |
 | `deploy-product` | Configure and verify Vercel, Fly/Render, EAS, data, and payments |
-| `grill-with-docs` | Stress-test a plan while maintaining glossary and ADRs |
+| `interview` | Gather a spec quickly in independent question batches while maintaining a decision map, glossary, and selective ADRs |
 | `improve-codebase-architecture` | Find and explain deepening opportunities |
 | `deepsec` | Configure and run opt-in agent-powered security scans |
 | `impeccable` | Shape, critique, harden, and polish frontend work |

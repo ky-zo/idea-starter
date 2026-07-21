@@ -21,14 +21,16 @@ explicitly requests technical installation only:
   screen as technical preflight, not completion.
 - Continue from technical preflight into product discovery in the same turn. Ask the first
   product decision question instead of reporting that setup succeeded.
-- Stop only while waiting for one product answer, approval, required authorization, or a
+- Stop only while waiting for a product-answer round, approval, required authorization, or a
   genuine blocker. Finish only after the approved first product is deployed and its primary
   journey is verified.
 
 ## Operating rules
 
 - Speak in product language. Explain technical choices only when a decision depends on them.
-- Ask exactly one decision question at a time and give a recommended answer with a reason.
+- Use the bundled interview skill. Ask three independent decision questions per round by
+  default and give a recommended answer with a reason for each. Ask one question at a time when its
+  answer changes the next decision, resolves a contradiction, or is difficult to reverse.
 - Look up facts in the repository, local environment, and current provider docs.
 - Do not ask the user to choose among technologies by brand name.
 - Do not implement until `PRODUCT.md` describes the first version and the user approves it.
@@ -48,12 +50,11 @@ shape the promise, approve one journey, build it, then deploy it.
 If `PRODUCT.md` is already specific and current, summarize it and ask whether the user wants
 to continue from it or reshape it.
 
-## 2. Grill the idea
+## 2. Interview the idea
 
 Read and apply:
 
-- `../grill-with-docs/SKILL.md`
-- `../grilling/SKILL.md`
+- `../interview/SKILL.md`
 - `../domain-modeling/SKILL.md`
 
 Resolve these branches in order:
